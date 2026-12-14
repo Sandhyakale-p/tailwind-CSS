@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Network Monitoring and Intrusion Detection</title>
+
+  <!-- Tailwind v4 browser build: fine for a prototype. Use the Tailwind CLI for a final build. -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style type="text/tailwindcss">
+    @layer components {
+      .card        { @apply rounded-xl border border-slate-800 bg-slate-900 p-4; }
+      .card-title  { @apply mb-3 text-sm font-semibold uppercase tracking-wide text-slate-400; }
+      .stat-value  { @apply mt-1 text-3xl font-bold text-white; }
+      .nav-link    { @apply rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-slate-800 hover:text-white; }
+      .badge       { @apply inline-block rounded-full px-2 py-0.5 text-xs font-semibold; }
+      .badge-high  { @apply bg-red-500/15 text-red-400; }
+      .badge-medium{ @apply bg-amber-500/15 text-amber-400; }
+      .badge-low   { @apply bg-sky-500/15 text-sky-400; }
+      .btn         { @apply rounded-lg border border-slate-700 px-3 py-1.5 text-sm text-slate-300 hover:bg-slate-800; }
+      .btn-active  { @apply border-emerald-500 bg-emerald-500/10 text-emerald-400; }
+      .table-head  { @apply px-3 py-2 text-left text-xs uppercase text-slate-500; }
+      .table-cell  { @apply whitespace-nowrap px-3 py-2 text-sm text-slate-300; }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-slate-950 text-slate-200">
+  <header class="border-b border-slate-800">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 p-4">
+      <h1 class="text-lg font-bold text-white">Network IDS <span class="badge badge-low">Sample data</span></h1>
+      <nav class="flex gap-1">
+        <a href="#overview" class="nav-link">Overview</a>
+        <a href="#alerts" class="nav-link">Alerts</a>
+        <a href="#logs" class="nav-link">Logs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-4 p-4">
+    <section id="overview" class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div class="card"><p class="text-sm text-slate-400">Packets captured</p><p class="stat-value">12,480</p></div>
+      <div class="card"><p class="text-sm text-slate-400">Active alerts</p><p class="stat-value text-red-400!">3</p></div>
+      <div class="card"><p class="text-sm text-slate-400">Flagged IPs</p><p class="stat-value text-amber-400!">2</p></div>
+      <div class="card"><p class="text-sm text-slate-400">Monitor status</p><p class="stat-value text-emerald-400!">Demo</p></div>
+    </section>
+
+    <section class="grid gap-4 lg:grid-cols-3">
+      <div class="card lg:col-span-2">
+        <h2 class="card-title">Traffic (packets per minute)</h2>
+        <div class="flex h-40 items-end gap-2" role="img" aria-label="Sample bar chart of traffic with one spike">
+          <div class="h-[30%] flex-1 rounded-t bg-emerald-500/70"></div>
+          <div class="h-[42%] flex-1 rounded-t bg-emerald-500/70"></div>
+          <div class="h-[35%] flex-1 rounded-t bg-emerald-500/70"></div>
+          <div class="h-[50%] flex-1 rounded-t bg-emerald-500/70"></div>
+          <div class="h-[95%] flex-1 rounded-t bg-red-500/80"></div>
+          <div class="h-[55%] flex-1 rounded-t bg-emerald-500/70"></div>
+          <div class="h-[38%] flex-1 rounded-t bg-emerald-500/70"></div>
+          <div class="h-[45%] flex-1 rounded-t bg-emerald-500/70"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Flagged IP addresses</h2>
+        <ul class="space-y-3 text-sm">
+          <li class="flex justify-between"><code>192.0.2.45</code><span class="badge badge-high">Port scan</span></li>
+          <li class="flex justify-between"><code>198.51.100.7</code><span class="badge badge-medium">Brute force</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="alerts" class="card">
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="card-title mb-0!">Security alerts</h2>
+        <div class="flex gap-2">
+          <button class="btn btn-active" data-filter="all">All</button>
+          <button class="btn" data-filter="high">High</button>
+          <button class="btn" data-filter="medium">Medium</button>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead><tr>
+            <th class="table-head">Time</th><th class="table-head">Source IP</th>
+            <th class="table-head">Event</th><th class="table-head">Reason</th><th class="table-head">Severity</th>
+          </tr></thead>
+          <tbody class="divide-y divide-slate-800">
+            <tr data-severity="high">
+              <td class="table-cell">14:32:10</td><td class="table-cell">192.0.2.45</td><td class="table-cell">Port scan</td>
+              <td class="table-cell">50 ports in 10 seconds</td><td class="table-cell"><span class="badge badge-high">High</span></td>
+            </tr>
+            <tr data-severity="medium">
+              <td class="table-cell">14:28:03</td><td class="table-cell">198.51.100.7</td><td class="table-cell">Brute force</td>
+              <td class="table-cell">8 failed logins in 1 minute</td><td class="table-cell"><span class="badge badge-medium">Medium</span></td>
+            </tr>
+            <tr data-severity="high">
+              <td class="table-cell">14:15:47</td><td class="table-cell">192.0.2.45</td><td class="table-cell">Port scan</td>
+              <td class="table-cell">32 ports in 10 seconds</td><td class="table-cell"><span class="badge badge-high">High</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="logs" class="card">
+      <h2 class="card-title">Network logs</h2>
+      <pre class="overflow-x-auto rounded-lg bg-slate-950 p-3 text-xs leading-6 text-slate-400">14:32:10  ALERT  192.0.2.45    port_scan detected
+14:30:22  INFO   192.0.2.10    TCP connection on port 443
+14:28:03  ALERT  198.51.100.7  repeated login failures
+14:15:47  ALERT  192.0.2.45    port_scan detected</pre>
+    </section>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('[data-filter]');
+    buttons.forEach(button => button.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.toggle('btn-active', b === button));
+      document.querySelectorAll('tr[data-severity]').forEach(row => {
+        row.hidden = button.dataset.filter !== 'all' && row.dataset.severity !== button.dataset.filter;
+      });
+    }));
+  </script>
+</body>
+</html>
